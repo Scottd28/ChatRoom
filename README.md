@@ -278,17 +278,10 @@ ChatRoom/
 
 ---
 
-<div align="center">
+### Contributors
 
-<a href="https://github.com/Scottd28">
-  <img src="https://github.com/Scottd28.png" width="85" height="85" style="border-radius: 50%;" alt="Scott Ruiz"/>
+<a href="https://github.com/Scottd28/ChatRoom/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=Scottd28/ChatRoom" alt="Contributors" />
 </a>
 
-<br/>
-
-**[Scott R](https://github.com/Scottd28)**
-
-Westminster University · Computer Science
-
-</div>
-
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
