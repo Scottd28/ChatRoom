@@ -275,9 +275,6 @@ ChatRoom/
 - README structure inspired by [Best-README-Template](https://github.com/othneildrew/Best-README-Template).
 
 ---
-
----
-
 ### Contributors
 
 <a href="https://github.com/Scottd28/ChatRoom/graphs/contributors">
