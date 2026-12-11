@@ -1,16 +1,18 @@
 
+<div align="center">
+
 # ChatRoom
 
 **A real-time, multi-client messaging application built with Java, TCP sockets, and Swing.**
 
 A client-server chat application demonstrating network communication, concurrent client handling, and structured message exchange.
 
-[View Repository](https://github.com/Scottd28/ChatRoom)
-
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
 ![TCP](https://img.shields.io/badge/Networking-TCP-356B8C?style=flat-square)
 ![Swing](https://img.shields.io/badge/Interface-Java_Swing-6B7280?style=flat-square)
 ![JSON](https://img.shields.io/badge/Protocol-JSON-8A6D3B?style=flat-square)
+
+</div>
 
 ---
 
@@ -274,5 +276,19 @@ ChatRoom/
 
 ---
 
-**Developed by [Scott Ruiz](https://github.com/Scottd28)**  
+---
+
+<div align="center">
+
+<a href="https://github.com/Scottd28">
+  <img src="https://github.com/Scottd28.png" width="85" height="85" style="border-radius: 50%;" alt="Scott Ruiz"/>
+</a>
+
+<br/>
+
+**[Scott R](https://github.com/Scottd28)**
+
 Westminster University · Computer Science
+
+</div>
+
