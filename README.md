@@ -32,7 +32,7 @@ A client-server chat application demonstrating network communication, concurrent
 
 ## Overview
 
-ChatRoom is a multi-user messaging application developed for the Operating Systems / Computer Networking course at Westminster University.
+ChatRoom is a multi-user messaging application developed for the Computer Networking course at Westminster University.
 
 The application uses a centralized server to manage client connections and route messages between users. Multiple clients can communicate simultaneously through TCP socket connections, with a dedicated handler for each connected client.
 
