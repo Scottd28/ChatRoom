@@ -1,279 +1,126 @@
+<h1 align="center">Dearly ♡</h1>
 
-<div align="center">
+<p align="center">
+  <em>A little room for friends</em><br>
+  A Java desktop chat room for shared plans, private notes, and the occasional bunny.
+</p>
 
-# ChatRoom
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#send-a-note">Send a note</a> ·
+  <a href="#under-the-hood">Under the hood</a>
+</p>
 
-**A real-time, multi-client messaging application built with Java, TCP sockets, and Swing.**
+<p align="center">
+  <img src="docs/sign-in.png" width="46%" alt="Dearly sign-in screen with a bunny holding a letter on powder-blue gingham">
+  &nbsp;
+  <img src="docs/chat.png" width="46%" alt="Sample conversation between Lily and Scott with timestamped messages and bunny and heart stickers">
+</p>
 
-A client-server chat application demonstrating network communication, concurrent client handling, and structured message exchange.
+## Quick start
 
-![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
-![TCP](https://img.shields.io/badge/Networking-TCP-356B8C?style=flat-square)
-![Swing](https://img.shields.io/badge/Interface-Java_Swing-6B7280?style=flat-square)
-![JSON](https://img.shields.io/badge/Protocol-JSON-8A6D3B?style=flat-square)
+You'll need **JDK 21 or newer**. The [JSON-java](https://github.com/stleary/JSON-java) library is included in `client/Libraries`.
 
-</div>
+<details>
+<summary>Windows PowerShell commands</summary>
 
----
+Clone the repo, compile, and start the server.
 
-## Table of Contents
-
-- [Overview](#overview)
-- [Architecture](#architecture)
-- [Features](#features)
-- [Technologies](#technologies)
-- [Getting Started](#getting-started)
-- [Using ChatRoom](#using-chatroom)
-- [Communication Protocol](#communication-protocol)
-- [Project Structure](#project-structure)
-- [Acknowledgments](#acknowledgments)
-
----
-
-## Overview
-
-ChatRoom is a multi-user messaging application developed for the Computer Networking course at Westminster University.
-
-The application uses a centralized server to manage client connections and route messages between users. Multiple clients can communicate simultaneously through TCP socket connections, with a dedicated handler for each connected client.
-
-The project explores several fundamental networking and systems programming concepts:
-
-- Client-server architecture
-- TCP socket communication
-- Multithreaded connection handling
-- Message serialization using JSON
-- Concurrent communication between multiple clients
-
-## Architecture
-
-ChatRoom follows a centralized client-server architecture. Each client establishes a TCP connection with the server, which manages active connections and distributes incoming messages.
-
-```mermaid
-flowchart TB
-    A["Client A<br/>Java Swing"] <-->|"TCP Socket"| S
-    B["Client B<br/>Java Swing"] <-->|"TCP Socket"| S
-    C["Client C<br/>Java Swing"] <-->|"TCP Socket"| S
-
-    subgraph Server["ChatRoom Server — Port 8000"]
-        S["Server.java"]
-        S --> H["Connection Handlers"]
-        H --> R["Message Routing"]
-        R --> U["Connected Users"]
-    end
-```
-
-### How It Works
-
-**1. Client Connection**
-
-A client connects to the server and registers a username using a `JOIN` command. The server validates the username and either accepts or rejects the connection.
-
-**2. Connection Management**
-
-The server starts a virtual thread per connection. Each connected client is handled independently, allowing multiple users to communicate concurrently.
-
-**3. Message Transmission**
-
-Clients send messages through their TCP connections. Messages are serialized into JSON packets containing the sender, recipient information, message content, and timestamp.
-
-**4. Message Routing**
-
-The server processes incoming messages and routes them according to their recipient headers. Messages can be broadcast to the entire room or directed to specific users.
-
-**5. Disconnection**
-
-The server removes users when their socket closes or they send `LEAVE`.
-
-## Features
-
-| Feature | Description |
-|---|---|
-| Multi-client communication | Multiple users can connect to the same server simultaneously. |
-| Concurrent connections | Each connection runs on a virtual thread. |
-| Public messaging | Broadcast messages to everyone using `@all`. |
-| Private messaging | Send messages to specific users using `@username`. |
-| Group messaging | Address multiple users in a single message. |
-| JSON packets | Structured messages containing sender, recipient, content, and timestamp. |
-| Desktop interface | Dearly, a Swing client with chat bubbles and illustrated stickers. |
-| Connection management | Username validation and clean client disconnection. |
-
-## Technologies
-
-| Technology | Purpose |
-|---|---|
-| Java | Core application and networking logic |
-| TCP Sockets | Reliable communication between clients and server |
-| Java Swing | Desktop graphical interface |
-| Multithreading | Concurrent client connection handling |
-| `org.json` | Message serialization and parsing |
-
----
-
-## Getting Started
-
-### Prerequisites
-
-- Java Development Kit (JDK 21 or higher)
-- `org.json` library ([JSON-java](https://github.com/stleary/JSON-java))
-
-The JSON library is included in `client/Libraries`.
-
-### Installation
-
-Clone the repository:
-
-```bash
+```powershell
 git clone https://github.com/Scottd28/ChatRoom.git
 cd ChatRoom
-```
-
-### Compilation
-
-Run these commands from the repository root.
-
-**macOS / Linux**
-
-```bash
-javac -cp "client/Libraries/*" -d build server/src/*.java client/src/client/*.java
-```
-
-**Windows**
-
-```powershell
-javac -cp "client/Libraries/*" -d build server/src/*.java client/src/client/*.java
-```
-
-### Running the Server
-
-Start the server in a terminal window.
-
-**macOS / Linux**
-
-```bash
-java -cp "build:client/Libraries/*" Server
-```
-
-**Windows**
-
-```powershell
+$sources = Get-ChildItem server/src/*.java, client/src/client/*.java
+javac -cp "client/Libraries/*" -d build $sources.FullName
 java -cp "build;client/Libraries/*" Server
 ```
 
-The server listens for incoming client connections on port `8000`.
-
-### Launching a Client
-
-Open a new terminal window and launch a client with a username. Omit both arguments to use the sign-in screen.
-
-**macOS / Linux**
-
-```bash
-java -cp "build:client/Libraries/*" client.ChatScreen localhost Alice
-```
-
-**Windows**
+In a second PowerShell window, open the same folder and run
 
 ```powershell
-java -cp "build;client/Libraries/*" client.ChatScreen localhost Alice
+java -cp "build;client/Libraries/*" client.ChatScreen
 ```
 
-Repeat this command in additional terminal windows with different usernames to simulate multiple users.
+</details>
+
+### macOS and Linux
+
+**1. Clone and compile** from a terminal.
+
+```sh
+git clone https://github.com/Scottd28/ChatRoom.git
+cd ChatRoom
+javac -cp "client/Libraries/*" -d build server/src/*.java client/src/client/*.java
+```
+
+**2. Start the server** and leave it running on port `8000`.
+
+```sh
+java -cp "build:client/Libraries/*" Server
+```
+
+**3. Open a second terminal** in the same `ChatRoom` folder and launch Dearly.
+
+```sh
+java -cp "build:client/Libraries/*" client.ChatScreen
+```
+
+### Join the room
+
+Choose a display name, keep `localhost` for a server on your computer, and click **Join chat**. To try both sides of a conversation, launch another client in a third terminal and choose a different name.
+
+## Send a note
+
+Press **Enter** or click the **envelope** to send. Put names at the beginning of your message to choose who receives it.
+
+| Who gets it | What to type |
+| --- | --- |
+| Everyone in the room | `Bakery at ten?` |
+| Lily only | `@Lily Want to walk over together?` |
+| Lily and Sam | `@Lily @Sam I'll save us a table.` |
+
+**Send a sticker** by clicking **♡** beside an empty message field. Pick the bunny, letter, or heart, then send it on its own to see the illustration.
+
+Names are case-sensitive and must be unique while connected. Use 3–30 letters, digits, dots, underscores, or hyphens. The name `all` is reserved for broadcasts.
+
+> [!NOTE]
+> Use Dearly on a trusted network. Private notes go only to the named recipients, but messages are unencrypted and display names aren't authenticated. The server doesn't save chat history.
+
+## Under the hood
+
+Dearly started as **ChatRoom**, a Computer Networking project at Westminster University. The Swing client draws the gingham, pearl lettering, and stickers directly in Java. A TCP server handles each connection on a virtual thread and routes messages by display name.
+
+| Explore the code | What it does |
+| --- | --- |
+| [ChatScreen](client/src/client/ChatScreen.java) · [Conversation](client/src/client/Conversation.java) | Sign-in, message bubbles, and the composer |
+| [Details](client/src/client/Details.java) · [Sticker](client/src/client/Sticker.java) · [Stationery](client/src/client/Stationery.java) | Custom illustrations, typography, and controls |
+| [ReaderThread](client/src/client/ReaderThread.java) | Background socket I/O and Swing updates |
+| [Server](server/src/Server.java) · [Handler](server/src/Handler.java) | Connections, name validation, and message delivery |
+
+<details>
+<summary>Follow a message over TCP</summary>
+
+The client sends one UTF-8 command per line. Here's a private note from Scott to Lily while both are online.
+
+```text
+JOIN Scott
+200 OK
+SEND {"sender":"Scott","header":"@Lily","message":"Bakery at ten?","timestamp":"11:25"}
+200 SENT
+```
+
+The server takes the sender's name from the connection, checks every recipient, and forwards the JSON to Lily. The sender sees their own message after the server acknowledges it. Acknowledgment doesn't mean the recipient has read it.
+
+| Response | Meaning |
+| --- | --- |
+| `400 INVALID USERNAME` | Choose a valid display name. |
+| `409 NAME TAKEN` | Someone is already using that name. |
+| `404 USER OFFLINE` | At least one recipient wasn't found. Check spelling and capitalization. |
+| `502 DELIVERY INCOMPLETE` | A connection failed during delivery. Some recipients may have received the message. |
+
+Clicking **Leave** closes the socket and returns you to sign-in. The server also accepts `LEAVE` and replies with `200 BYE`.
+
+</details>
 
 ---
 
-## Using ChatRoom
-
-Once connected, the Swing interface allows users to compose and receive messages in real time.
-
-### Messaging Commands
-
-**Broadcast to everyone**
-
-```text
-@all Hello everyone!
-```
-
-**Send a private message**
-
-```text
-@Bob Hey Bob, how's it going?
-```
-
-**Send a message to multiple users**
-
-```text
-@Bob @Charlie Are we ready for class?
-```
-
-**Disconnect**
-
-Click the `Leave` button to leave the chatroom and disconnect from the server.
-
-## Communication Protocol
-
-Communication between clients and the server uses TCP sockets, text-based commands, and JSON-formatted message packets.
-
-### Commands and Responses
-
-| Command / Response | Direction | Description |
-|---|---|---|
-| `JOIN <username>` | Client → Server | Requests to join using a username. |
-| `200 OK` | Server → Client | Confirms successful registration. |
-| `400 INVALID USERNAME` | Server → Client | Rejects an invalid username. |
-| `SEND <json>` | Client → Server | Transmits a structured message packet. |
-| `200 SENT` | Server → Client | Acknowledges a successfully processed message. |
-| `LEAVE` | Client → Server | Requests disconnection. |
-| `200 BYE` | Server → Client | Confirms disconnection. |
-
-### Message Structure
-
-Messages are represented as JSON packets containing four fields:
-
-```json
-{
-  "sender": "Alice",
-  "header": "@Bob",
-  "message": "Hey Bob, how's it going?",
-  "timestamp": "..."
-}
-```
-
-- `sender`: Username of the person sending the message.
-- `header`: Intended recipient or recipients.
-- `message`: Message content.
-- `timestamp`: Time associated with the message.
-
----
-
-## Project Structure
-
-```text
-ChatRoom/
-├── server/src/          Server and connection handlers
-└── client/
-    ├── Libraries/       JSON dependency
-    └── src/client/      Swing client and artwork
-```
-
-| File | Responsibility |
-|---|---|
-| `Server.java` | Initializes the server on port 8000 and manages incoming connections using virtual threads. |
-| `Connection.java` | Handles connection-related communication. |
-| `Handler.java` | Processes client commands and routes messages. |
-| `ClientConnection.java` | Maintains connected user information and output streams. |
-| `ChatScreen.java` | Implements the Swing interface and constructs outgoing JSON messages. |
-| `ReaderThread.java` | Receives incoming server messages in the background and updates the client interface. |
-
-## Acknowledgments
-
-- Base server and Swing GUI starter code provided by Greg Gagne.
-- README structure inspired by [Best-README-Template](https://github.com/othneildrew/Best-README-Template).
-
----
-### Contributors
-
-<a href="https://github.com/Scottd28/ChatRoom/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=Scottd28/ChatRoom" alt="Contributors" />
-</a>
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+Thanks to Greg Gagne for the original server and Swing starter code, to the [ChatRoom contributors](https://github.com/Scottd28/ChatRoom/graphs/contributors), and to [Best-README-Template](https://github.com/othneildrew/Best-README-Template) for the original README inspiration.
