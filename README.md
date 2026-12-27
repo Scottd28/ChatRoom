@@ -1,8 +1,19 @@
+<a id="readme-top"></a>
+
+<p align="center">
+  <a href="https://github.com/Scottd28/ChatRoom">
+    <img src="docs/rabbit.png" alt="Dearly’s rabbit holding a heart-sealed letter" width="100" height="100">
+  </a>
+</p>
+
 <h1 align="center">Dearly ♡</h1>
 
 <p align="center">
   <em>A little room for friends</em><br>
   A Java desktop chat room for shared plans, private notes, and the occasional bunny.
+  <br><br>
+  Contributor’s GitHub<br>
+  <a href="https://github.com/Scottd28">Scott</a>
 </p>
 
 <p align="center">
@@ -123,4 +134,12 @@ Clicking **Leave** closes the socket and returns you to sign-in. The server also
 
 ---
 
-Thanks to Greg Gagne for the original server and Swing starter code, to the [ChatRoom contributors](https://github.com/Scottd28/ChatRoom/graphs/contributors), and to [Best-README-Template](https://github.com/othneildrew/Best-README-Template) for the original README inspiration.
+### Contributors
+
+<a href="https://github.com/Scottd28/ChatRoom/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=Scottd28/ChatRoom" alt="ChatRoom contributors">
+</a>
+
+Thanks to Greg Gagne for the starter code.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
