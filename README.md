@@ -70,7 +70,7 @@ A client connects to the server and registers a username using a `JOIN` command.
 
 **2. Connection Management**
 
-The server assigns incoming connections to a cached thread pool. Each connected client is handled independently, allowing multiple users to communicate concurrently.
+The server starts a virtual thread per connection. Each connected client is handled independently, allowing multiple users to communicate concurrently.
 
 **3. Message Transmission**
 
@@ -82,19 +82,19 @@ The server processes incoming messages and routes them according to their recipi
 
 **5. Disconnection**
 
-When a client exits, it sends a `LEAVE` command so the server can remove the connection from its active user list.
+The server removes users when their socket closes or they send `LEAVE`.
 
 ## Features
 
 | Feature | Description |
 |---|---|
 | Multi-client communication | Multiple users can connect to the same server simultaneously. |
-| Concurrent connections | A cached thread pool handles individual client connections. |
+| Concurrent connections | Each connection runs on a virtual thread. |
 | Public messaging | Broadcast messages to everyone using `@all`. |
 | Private messaging | Send messages to specific users using `@username`. |
 | Group messaging | Address multiple users in a single message. |
 | JSON packets | Structured messages containing sender, recipient, content, and timestamp. |
-| Desktop interface | Interactive Java Swing GUI for sending and receiving messages. |
+| Desktop interface | Dearly, a Swing client with chat bubbles and illustrated stickers. |
 | Connection management | Username validation and clean client disconnection. |
 
 ## Technologies
@@ -113,10 +113,10 @@ When a client exits, it sends a `LEAVE` command so the server can remove the con
 
 ### Prerequisites
 
-- Java Development Kit (JDK 8 or higher)
+- Java Development Kit (JDK 21 or higher)
 - `org.json` library ([JSON-java](https://github.com/stleary/JSON-java))
 
-Download the JSON library JAR, such as `json-20230227.jar`, before compiling.
+The JSON library is included in `client/Libraries`.
 
 ### Installation
 
@@ -129,18 +129,18 @@ cd ChatRoom
 
 ### Compilation
 
-Replace `path/to/json-20230227.jar` with the location of your downloaded JSON library.
+Run these commands from the repository root.
 
 **macOS / Linux**
 
 ```bash
-javac -cp .:path/to/json-20230227.jar *.java client/*.java
+javac -cp "client/Libraries/*" -d build server/src/*.java client/src/client/*.java
 ```
 
 **Windows**
 
 ```powershell
-javac -cp ".;path/to/json-20230227.jar" *.java client/*.java
+javac -cp "client/Libraries/*" -d build server/src/*.java client/src/client/*.java
 ```
 
 ### Running the Server
@@ -150,31 +150,31 @@ Start the server in a terminal window.
 **macOS / Linux**
 
 ```bash
-java -cp .:path/to/json-20230227.jar Server
+java -cp "build:client/Libraries/*" Server
 ```
 
 **Windows**
 
 ```powershell
-java -cp ".;path/to/json-20230227.jar" Server
+java -cp "build;client/Libraries/*" Server
 ```
 
 The server listens for incoming client connections on port `8000`.
 
 ### Launching a Client
 
-Open a new terminal window and launch a client with a username.
+Open a new terminal window and launch a client with a username. Omit both arguments to use the sign-in screen.
 
 **macOS / Linux**
 
 ```bash
-java -cp .:path/to/json-20230227.jar client.ChatScreen localhost Alice
+java -cp "build:client/Libraries/*" client.ChatScreen localhost Alice
 ```
 
 **Windows**
 
 ```powershell
-java -cp ".;path/to/json-20230227.jar" client.ChatScreen localhost Alice
+java -cp "build;client/Libraries/*" client.ChatScreen localhost Alice
 ```
 
 Repeat this command in additional terminal windows with different usernames to simulate multiple users.
@@ -207,7 +207,7 @@ Once connected, the Swing interface allows users to compose and receive messages
 
 **Disconnect**
 
-Click the `Exit` button to leave the chatroom and disconnect from the server.
+Click the `Leave` button to leave the chatroom and disconnect from the server.
 
 ## Communication Protocol
 
@@ -221,7 +221,7 @@ Communication between clients and the server uses TCP sockets, text-based comman
 | `200 OK` | Server → Client | Confirms successful registration. |
 | `400 INVALID USERNAME` | Server → Client | Rejects an invalid username. |
 | `SEND <json>` | Client → Server | Transmits a structured message packet. |
-| `200 SENT` | Server → Client | Acknowledges a successfully processed broadcast. |
+| `200 SENT` | Server → Client | Acknowledges a successfully processed message. |
 | `LEAVE` | Client → Server | Requests disconnection. |
 | `200 BYE` | Server → Client | Confirms disconnection. |
 
@@ -249,20 +249,15 @@ Messages are represented as JSON packets containing four fields:
 
 ```text
 ChatRoom/
-│
-├── Server.java
-├── Connection.java
-├── Handler.java
-├── ClientConnection.java
-│
+├── server/src/          Server and connection handlers
 └── client/
-    ├── ChatScreen.java
-    └── ReaderThread.java
+    ├── Libraries/       JSON dependency
+    └── src/client/      Swing client and artwork
 ```
 
 | File | Responsibility |
 |---|---|
-| `Server.java` | Initializes the server on port 8000 and manages incoming connections through a thread pool. |
+| `Server.java` | Initializes the server on port 8000 and manages incoming connections using virtual threads. |
 | `Connection.java` | Handles connection-related communication. |
 | `Handler.java` | Processes client commands and routes messages. |
 | `ClientConnection.java` | Maintains connected user information and output streams. |
